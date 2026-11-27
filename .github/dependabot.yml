@@ -1,10 +1,30 @@
 version: 2
 updates:
+  # Workflows live under "/", the composite actions under .github/actions/.
   - package-ecosystem: "github-actions"
+    directories:
+      - "/"
+      - "/.github/actions/*"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  # pyproject.toml + poetry.lock, and the requirements-*.txt the images install.
+  - package-ecosystem: "pip"
     directory: "/"
     schedule:
       interval: "weekly"
-    labels:
-      - "no changelog"
-      - "dependencies"
-      - "github_actions"
+    groups:
+      python-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Base images in Dockerfile.api and Dockerfile.worker.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
