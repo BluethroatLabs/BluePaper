@@ -1,0 +1,99 @@
+# Cut a release of main once a day, if main has moved since the last one.
+#
+# A release is the next patch version after the newest vX.Y.Z tag (v0.1.0 ->
+# v0.1.1), tagged on main and published as a GitHub release with generated
+# notes. A day with no new commits since the last tag releases nothing. For a
+# minor or major version, tag it by hand; the daily count carries on from it.
+#
+# The tag is made with the run's own token, which starts no other workflow, so
+# a release does not deploy by itself. To ship each release as it is cut, set
+# the repository variable BLUEPAPER_DEPLOY_RELEASES to `true`; this workflow
+# then starts the deploy workflow on the new tag. To ship one by hand:
+#
+#   gh workflow run bluepaper-deploy.yml --ref v0.1.1
+#
+# These tags are not signed. Only a tag pushed from a maintainer's machine is.
+name: BluePaper release
+
+on:
+  schedule:
+    - cron: "23 6 * * *" # daily, 06:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One release at a time.
+concurrency:
+  group: bluepaper-release
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.next.outputs.tag }}
+      previous: ${{ steps.next.outputs.previous }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+      - name: Work out the next version
+        id: next
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::Releases are cut from main, not from $GITHUB_REF."
+            exit 1
+          fi
+          previous="$(git tag --list 'v[0-9]*' --sort=-v:refname \
+            | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)"
+          if [[ -z "$previous" ]]; then
+            echo "::error::There is no vX.Y.Z tag to count from. Tag the first release by hand."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$previous" "$GITHUB_SHA"; then
+            echo "::error::The newest tag, $previous, is not on main."
+            exit 1
+          fi
+          if [[ "$(git rev-list --count "$previous..$GITHUB_SHA")" == "0" ]]; then
+            echo "::notice::Nothing new on main since $previous. No release today."
+            exit 0
+          fi
+          IFS=. read -r major minor patch <<< "${previous#v}"
+          echo "previous=$previous" >> "$GITHUB_OUTPUT"
+          echo "tag=v$major.$minor.$((patch + 1))" >> "$GITHUB_OUTPUT"
+
+  # The same checks the deploy workflow runs on a tag. Their concurrency group
+  # is shared with a push to main, so a push at the same moment can cancel
+  # them. Then there is no release, and the next day's run picks it up.
+  checks:
+    name: Checks
+    needs: plan
+    if: needs.plan.outputs.tag != ''
+    uses: ./.github/workflows/bluepaper-ci.yml
+
+  release:
+    name: Release
+    needs: [plan, checks]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the tag and the release
+      actions: write # start the deploy workflow
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.plan.outputs.tag }}
+      PREVIOUS: ${{ needs.plan.outputs.previous }}
+    steps:
+      - name: Create the release
+        run: |
+          gh release create "$TAG" \
+            --target "$GITHUB_SHA" \
+            --title "$TAG" \
+            --generate-notes \
+            --notes-start-tag "$PREVIOUS"
+
+      - name: Start the deploy
+        if: vars.BLUEPAPER_DEPLOY_RELEASES == 'true'
+        run: gh workflow run bluepaper-deploy.yml --ref "$TAG"
