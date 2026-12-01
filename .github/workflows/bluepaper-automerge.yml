@@ -1,0 +1,73 @@
+# Merge Dependabot pull requests once BluePaper CI has passed on them.
+#
+# This runs after a BluePaper CI run finishes, not alongside it, so a pull
+# request with a failing or cancelled check is never approved or merged. It
+# reads the result of the run and never checks out the pull request's code.
+#
+# main requires that the last push to a pull request is approved by someone
+# other than the pusher. The approval here is that review, so the repository
+# setting "Allow GitHub Actions to create and approve pull requests" must be
+# on. While it is off, the approve step fails and nothing is merged.
+#
+# A merge made with the run's own token starts no workflows on main. The
+# release workflow runs the checks again before it tags anything.
+name: BluePaper Dependabot merge
+
+on:
+  workflow_run:
+    workflows:
+      - "BluePaper CI"
+    types:
+      - completed
+
+permissions: {}
+
+jobs:
+  merge:
+    name: Approve and merge
+    # Only a run Dependabot started, on a branch of this repository. A push by
+    # anyone else to a Dependabot branch changes the actor and is left alone.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # merge
+      pull-requests: write # approve
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      # The open pull request Dependabot wrote, still at the commit that
+      # passed. A newer push has its own CI run and its own turn here.
+      - name: Find the pull request
+        id: pr
+        run: |
+          number="$(gh api --method GET "repos/$GH_REPO/pulls" \
+              -f state=open \
+              -f base=main \
+              -f head="$GITHUB_REPOSITORY_OWNER:$HEAD_BRANCH" \
+            | jq -r --arg sha "$HEAD_SHA" \
+              '[.[] | select(.user.login == "dependabot[bot]" and .head.sha == $sha)][0].number // empty')"
+          if [[ -z "$number" ]]; then
+            echo "::notice::No open Dependabot pull request at $HEAD_SHA on $HEAD_BRANCH."
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Approve
+        if: steps.pr.outputs.number != ''
+        env:
+          NUMBER: ${{ steps.pr.outputs.number }}
+        run: gh pr review "$NUMBER" --approve --body "BluePaper CI passed on $HEAD_SHA."
+
+      # A merge commit, like every other pull request here. The merge is
+      # refused if the branch moved after the checks ran.
+      - name: Merge
+        if: steps.pr.outputs.number != ''
+        env:
+          NUMBER: ${{ steps.pr.outputs.number }}
+        run: gh pr merge "$NUMBER" --merge --match-head-commit "$HEAD_SHA"
