@@ -1,9 +1,9 @@
-fastapi==0.115.6
+fastapi==0.162.5
 httpx==0.28.1
 uvicorn[standard]==0.32.1
-python-multipart==0.0.20
-pydantic-settings==2.6.1
-azure-identity==1.19.0
-azure-storage-blob==12.24.1
-azure-storage-queue==12.12.0
-azure-data-tables==12.6.0
+python-multipart==0.0.32
+pydantic-settings==2.15.0
+azure-identity==1.27.0
+azure-storage-blob==12.31.1
+azure-storage-queue==12.18.1
+azure-data-tables==12.7.0

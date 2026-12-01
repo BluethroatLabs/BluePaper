@@ -77,8 +77,8 @@ httpx2 = ">=2.0.0"
 
 [tool.poetry.group.bluepaper.dependencies]
 fastapi = ">=0.141.0"
-httpx = "^0.28.1"
-uvicorn = { extras = ["standard"], version = "^0.32.0" }
+httpx = ">=0.28.1,<0.30.0"
+uvicorn = { extras = ["standard"], version = ">=0.32,<0.55" }
 python-multipart = "*"
 pydantic-settings = "^2.6.0"
 azure-identity = "^1.19.0"
