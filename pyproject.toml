@@ -56,7 +56,9 @@ mazette = "*"
 [tool.poetry.group.lint.dependencies]
 click = "*" # Install click so mypy is able to reason about it.
 mypy = "*"
-ruff = "*"
+# 0.16+ enables preview rules that this tree does not satisfy yet. Bump in a
+# dedicated PR after fixing them.
+ruff = "^0.15.15"
 types-colorama = "*"
 types-PySide2 = "*"
 types-Markdown = "*"
