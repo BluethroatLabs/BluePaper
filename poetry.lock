@@ -1000,7 +1000,10 @@ files = [
 ]
 
 [package.dependencies]
-freeze-core = {version = ">=0.6.1", markers = "python_version < \"3.15\""}
+freeze-core = [
+    {version = ">=0.6.1", markers = "python_version < \"3.15\""},
+    {version = ">=0.8.1", markers = "python_version >= \"3.15\""},
+]
 lief = {version = ">=0.16.0,<1.1.0", markers = "sys_platform == \"win32\""}
 packaging = ">=25.0"
 python-msilib = {version = ">=0.4.1", markers = "sys_platform == \"win32\" and python_version >= \"3.13\""}
@@ -1085,7 +1088,7 @@ description = "Core dependency for cx_Freeze"
 optional = false
 python-versions = ">=3.10"
 groups = ["package"]
-markers = "sys_platform == \"win32\""
+markers = "python_version < \"3.15\" and sys_platform == \"win32\""
 files = [
     {file = "freeze_core-0.6.1-cp310-cp310-macosx_10_9_universal2.whl", hash = "sha256:52f31c454c3a9a063ab1ea49fa2ceca22b2046a3cae838b0753cd99589edb484"},
     {file = "freeze_core-0.6.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:cf262d8907385ae6cafeca054b9c05cdb360e1646a0fb67248bf614296cd3c07"},
@@ -1146,6 +1149,86 @@ files = [
     {file = "freeze_core-0.6.1-cp314-cp314t-win_amd64.whl", hash = "sha256:3431b2b4ccf729b13ed87d165a313ac990241f4e98fc807f25c1e753edac0d6b"},
     {file = "freeze_core-0.6.1-cp314-cp314t-win_arm64.whl", hash = "sha256:46f177017e9f9c75b0710a63597fe259f41f57221bbee3f00b66784642a52807"},
     {file = "freeze_core-0.6.1.tar.gz", hash = "sha256:819642aa58b4e2c19e1ade025d9563e437c07c90fe6ac5c891e8ecee2044a2ef"},
+]
+
+[package.dependencies]
+cabarchive = {version = ">=0.2.4", markers = "sys_platform == \"win32\""}
+filelock = ">=3.20.3"
+striprtf = {version = ">=0.0.26", markers = "sys_platform == \"win32\""}
+
+[[package]]
+name = "freeze-core"
+version = "0.8.1"
+description = "Core dependency for cx_Freeze"
+optional = false
+python-versions = ">=3.11"
+groups = ["package"]
+markers = "python_version == \"3.15\" and sys_platform == \"win32\""
+files = [
+    {file = "freeze_core-0.8.1-cp311-cp311-macosx_10_9_universal2.whl", hash = "sha256:538b175153a852cdbd0ac7dcb389e77736bb7ba8add7b65581735c586ba019c7"},
+    {file = "freeze_core-0.8.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:a7931822bb5330809a009ba4d7d8c5e9b7bd851bfaee961a19eba1e7a0cd752d"},
+    {file = "freeze_core-0.8.1-cp311-cp311-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:4176528339b60d17b13e6858f48c52769e0ef5a2d24bb9ebcd0bf9b9922f6217"},
+    {file = "freeze_core-0.8.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:d591bc9d7367c88d57340a77dc28647065930588ff210c486db37b6e089b349d"},
+    {file = "freeze_core-0.8.1-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:bfd6f698ff58768fd0470b8d8875eea6c29f2c4f1458c7a4ad80e391a0900b0f"},
+    {file = "freeze_core-0.8.1-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:eb51479b406e8808c77393fcc5792d7af5f1df4c7a23df839ef55df8c5e6bd6a"},
+    {file = "freeze_core-0.8.1-cp311-cp311-win32.whl", hash = "sha256:2f94d3375903c5e84b3de7c9e275a4feb2b8b68736fb88db44d3acfaed5256ce"},
+    {file = "freeze_core-0.8.1-cp311-cp311-win_amd64.whl", hash = "sha256:e4726e269cc81819858fb2fb13e3c11da7a265d1cf408cb770b9e219ee2d967f"},
+    {file = "freeze_core-0.8.1-cp311-cp311-win_arm64.whl", hash = "sha256:90af21a486bdc48a9ee6016bf791a045ff4860afeec5f0d076658540c8ec5df0"},
+    {file = "freeze_core-0.8.1-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:3ff187e3efc487d910749b661bfc71ffe273b84683a36d2859482b48b0257cfc"},
+    {file = "freeze_core-0.8.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:ed0f3772acacb78ccf76386279f257e049239e0f0cb05b6f67a96ed15f2910a8"},
+    {file = "freeze_core-0.8.1-cp312-cp312-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:1ac11f1739182eafd5bf648ac1fbf688470c09bd9a69293979948b0a5fcd901f"},
+    {file = "freeze_core-0.8.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:4cf1315685926e298870d1b1504e2b9e676e047b6084d02c3d1e9e1ec11c3d0a"},
+    {file = "freeze_core-0.8.1-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:77e0409430cae8b5c87df43afad1a79d6afa5b42b509ecabc8be179adece46d8"},
+    {file = "freeze_core-0.8.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:b89dfef01e541b3e859d211bc3911919b8da84f66dec8f7c2bb910800ee1cd9a"},
+    {file = "freeze_core-0.8.1-cp312-cp312-win32.whl", hash = "sha256:02fd9402fb81ba0921aebe1b02048321b4361be84fb2d8792168a0e0ee78671f"},
+    {file = "freeze_core-0.8.1-cp312-cp312-win_amd64.whl", hash = "sha256:5e0e59ffe74f5bf11f2501f7be6d64708adb2233fc54b6f8c8ccbcb2096311b6"},
+    {file = "freeze_core-0.8.1-cp312-cp312-win_arm64.whl", hash = "sha256:273d3a95d7eb48bc4d0acc2ce59883b29ff0844aff96004edd6f130349c727e0"},
+    {file = "freeze_core-0.8.1-cp313-cp313-macosx_10_13_universal2.whl", hash = "sha256:ea1a55fbab1a6fe08200e69e6af97ef9546fef16ccac837cee35b7682121c860"},
+    {file = "freeze_core-0.8.1-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:72445a63d29edc450bc4044282e9e5e3b9f6878b0e6fcc3c4104bce3d3f4e419"},
+    {file = "freeze_core-0.8.1-cp313-cp313-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:de34b34f989880b8a0f4d6fb75fee8efe9cbdf9c48f9f57f059df4ac47073873"},
+    {file = "freeze_core-0.8.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:3e0b5575db49fa6437d426f32cfaada9ffe69e2eba69f66a62b5d665d51828c0"},
+    {file = "freeze_core-0.8.1-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:1ceb728eed449daf07123a5603f97d5e2b03fa50d84bed06deda60313569aba5"},
+    {file = "freeze_core-0.8.1-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:8caba196a718a50b767f8450e79c7788062025e96ae4f7f2ea40f5b5c97cbbfa"},
+    {file = "freeze_core-0.8.1-cp313-cp313-win32.whl", hash = "sha256:69c34905b7288cb4154bd521e75d3c85469b69023887b398fedd2fd72eff420b"},
+    {file = "freeze_core-0.8.1-cp313-cp313-win_amd64.whl", hash = "sha256:ecefc612dde863205f4453efb27d0c5cd8900db9fd58d475025a89d71f6af0c3"},
+    {file = "freeze_core-0.8.1-cp313-cp313-win_arm64.whl", hash = "sha256:a62b1af815f01e847f9b29d50c3ae037b38e6d7c68c712cc4031fb64886bf1db"},
+    {file = "freeze_core-0.8.1-cp314-cp314-macosx_10_15_universal2.whl", hash = "sha256:6fbe5bb06c9b20b8487706e824d73f1e037e6e98f93add83d7338149d17c404b"},
+    {file = "freeze_core-0.8.1-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:8e7f1469a81fface7e779f869fa138b2e7b09bf0874cc35255fbb91f428b6103"},
+    {file = "freeze_core-0.8.1-cp314-cp314-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:feab14a54f680701ac966168759565510952622b5036876a61f2d3b2db61d15b"},
+    {file = "freeze_core-0.8.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:2500ef546af0c26e30cc8630be353fa02c9ff46d009b76d6d15e79288140d7e6"},
+    {file = "freeze_core-0.8.1-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:4ca945e269686bbe97537fda999d621ec098476cb290ff7823ab10b4e3a86d0f"},
+    {file = "freeze_core-0.8.1-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:0f42655406fbce99983781b35cb49113dd8bb867e270916ed94ffaa3d534973f"},
+    {file = "freeze_core-0.8.1-cp314-cp314-win32.whl", hash = "sha256:76e89d128bd6b1a7eeaeda50ae3676b1b7bee80b5a37790c93da9e9757d970c7"},
+    {file = "freeze_core-0.8.1-cp314-cp314-win_amd64.whl", hash = "sha256:a788b5262490b08d219bd9efa70e4488167f2ce80043114915cf34d5e42b6756"},
+    {file = "freeze_core-0.8.1-cp314-cp314-win_arm64.whl", hash = "sha256:0c6d33712649dbd8f14c8b5dd6bd7c11c23eaa8b885d1e8dc7cae1a5cfc5c02c"},
+    {file = "freeze_core-0.8.1-cp314-cp314t-macosx_10_15_universal2.whl", hash = "sha256:2278384992486498d722ff33c0f19d823e8e668ec1180ae1a9d499fa1e0c5582"},
+    {file = "freeze_core-0.8.1-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:17ccfba37e9c2daf17b77dee584e1202145abbe8a9eb81ba4abb07c2b6054814"},
+    {file = "freeze_core-0.8.1-cp314-cp314t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:18c4cdef374898eb8d33a481e24c117b16ea7a7b6446ec6ab7d10d00fc28d521"},
+    {file = "freeze_core-0.8.1-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:b8547956f9cbeabaae9cc758bbc65531962c3fb4fa0c2431c802089e7ea86cca"},
+    {file = "freeze_core-0.8.1-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:a03a0939d95843001c6602e030afc9c01b4a54dfa5c6d6e9317c2ae048e7e9c2"},
+    {file = "freeze_core-0.8.1-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:9160f3161847ab12d4301c323982b7f696232fc032e8c4000b66f2a02c57719e"},
+    {file = "freeze_core-0.8.1-cp314-cp314t-win32.whl", hash = "sha256:ef020a49bd2878d3671d8c1ab740d774f91a4ce4153b9ab24e022ac5a4b033b5"},
+    {file = "freeze_core-0.8.1-cp314-cp314t-win_amd64.whl", hash = "sha256:01014fc3fc2003799ed3c5e2761642f2b0ed41010c49b1a90dfd45cbc14154db"},
+    {file = "freeze_core-0.8.1-cp314-cp314t-win_arm64.whl", hash = "sha256:29b9af5389bac96b54b69b9e6f4d1cb0a7e5f6dd29b3407ac0f258a05dbdf047"},
+    {file = "freeze_core-0.8.1-cp315-cp315-macosx_10_15_universal2.whl", hash = "sha256:bb2caa35cf61ddc08515444c199ee9e2b6bdf0de645468513b80c72ad8ccbde6"},
+    {file = "freeze_core-0.8.1-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:4a54ebea40a7ae77b81862fd5f8d4f8f3e67bbfd475e6083f21eaf82b6b8b034"},
+    {file = "freeze_core-0.8.1-cp315-cp315-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:c68c1c72df45dbfd6048dd7ec7474c1763702de13512cc3dc130908c3845c7f5"},
+    {file = "freeze_core-0.8.1-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:6b28139d5cfea4cf8712b4745ff78e2892d41f33c90437efddf1ae6eaaba11cf"},
+    {file = "freeze_core-0.8.1-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:f8149c552e9d53bccad6bf24bbb1016a09de3ef65d7a0daa2bc6371221c47681"},
+    {file = "freeze_core-0.8.1-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:43b313e597579373af734f26b40486e4e979bfdc3db8e81fdaf681affc41163e"},
+    {file = "freeze_core-0.8.1-cp315-cp315-win32.whl", hash = "sha256:90be09096828c03402b7710c510ecb0fb264f3a7662799bdb3adfd7b2a5bd58b"},
+    {file = "freeze_core-0.8.1-cp315-cp315-win_amd64.whl", hash = "sha256:398a741cc47d08e20d5fa563b034693289f7a008a11e2eebba0af3b4bbcc1273"},
+    {file = "freeze_core-0.8.1-cp315-cp315-win_arm64.whl", hash = "sha256:7d26c4aa5926659bb5c42334c67d532b8fc2c8afcc433610cf0167edc8da65ab"},
+    {file = "freeze_core-0.8.1-cp315-cp315t-macosx_10_15_universal2.whl", hash = "sha256:24c199ef3f2da47969e154ec4ae444868234be4aa58e663f80b92512ef4f3584"},
+    {file = "freeze_core-0.8.1-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:3768d4c979bfcd302f93a1a17f61cd2a8143dd0bf86e2a9929aa5fe3a2aa978b"},
+    {file = "freeze_core-0.8.1-cp315-cp315t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:021ed155e26080968547ffb47658939f589c517b88c14da2001de66842b08be6"},
+    {file = "freeze_core-0.8.1-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:a1c31d6740d6d7ae858ab9e02231928cd49ee5f68d7980a8760b65f333c48890"},
+    {file = "freeze_core-0.8.1-cp315-cp315t-musllinux_1_2_aarch64.whl", hash = "sha256:efd0d810870c04ab4e203c74325331f6aa1bb10ec802c555bff75593fb989323"},
+    {file = "freeze_core-0.8.1-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:f13d671ad9b14200b5aa38012db93598a34906f72c48e01ad2f5dad5d5f3a9bc"},
+    {file = "freeze_core-0.8.1-cp315-cp315t-win32.whl", hash = "sha256:49ba8625a20a29cb4964c6b130be8f6f6f1f7f365296dc5206dbdcc5cee0f603"},
+    {file = "freeze_core-0.8.1-cp315-cp315t-win_amd64.whl", hash = "sha256:b271c48792b134af7318a6d621be45c6e548bfec8b4185506819c36b9b54a811"},
+    {file = "freeze_core-0.8.1-cp315-cp315t-win_arm64.whl", hash = "sha256:67f36aa4f2f5c0ff0d37089f4e25801cae56641aca4a5b432e2e7f53e7af0fee"},
+    {file = "freeze_core-0.8.1.tar.gz", hash = "sha256:89c430459498fb00bcb296de60c56160d8d92d3ccd6f4b53f087f3ac0393ca5e"},
 ]
 
 [package.dependencies]
@@ -1844,7 +1927,7 @@ version = "6.9.1"
 description = "multidict implementation"
 optional = false
 python-versions = ">=3.10"
-groups = ["bluepaper", "dev"]
+groups = ["bluepaper"]
 files = [
     {file = "multidict-6.9.1-cp310-cp310-macosx_10_9_universal2.whl", hash = "sha256:aef74e9beabbd6c4aafc091dabff86d046ccf013ce1e4396c0fbb01b4cad9de8"},
     {file = "multidict-6.9.1-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:1ca5ebe6d454f1e5496cf052386a559f1080bf2de75bf327ebca0a6003b79f19"},
@@ -2090,7 +2173,10 @@ librt = {version = ">=0.16.0", markers = "platform_python_implementation != \"Py
 mypy_extensions = ">=1.0.0"
 pathspec = ">=1.0.0"
 tomli = {version = ">=1.1.0", markers = "python_version < \"3.11\""}
-typing_extensions = {version = ">=4.6.0", markers = "python_version < \"3.15\""}
+typing_extensions = [
+    {version = ">=4.6.0", markers = "python_version < \"3.15\""},
+    {version = ">=4.14.0", markers = "python_version >= \"3.15\""},
+]
 
 [package.extras]
 dmypy = ["psutil (>=4.0)"]
@@ -2563,7 +2649,7 @@ version = "2.15.0"
 description = "JSON Web Token implementation in Python"
 optional = false
 python-versions = ">=3.9"
-groups = ["bluepaper", "dev"]
+groups = ["bluepaper"]
 files = [
     {file = "pyjwt-2.15.0-py3-none-any.whl", hash = "sha256:7a3742debf6b879e912dbb9819ceec1594be812452b78c5f2e2dfc56564954f8"},
     {file = "pyjwt-2.15.0.tar.gz", hash = "sha256:b11c5f9791d7bf51c2b39a81ed669f6b2dbbd669df2942f6c60167e9e3d1abe4"},
@@ -2602,6 +2688,7 @@ description = "Python bindings for the Qt cross-platform application and UI fram
 optional = false
 python-versions = "<3.15,>=3.10"
 groups = ["main"]
+markers = "python_version < \"3.15\""
 files = [
     {file = "pyside6-6.11.1-cp310-abi3-macosx_13_0_universal2.whl", hash = "sha256:537682c3b7530817203e667c1f5a2f00486b37bf52c52eeab438544c7a0917f6"},
     {file = "pyside6-6.11.1-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:b1fc521ba2bb5109425ab8add06bddbdd524abcad06cfa012cc39a22a189feb2"},
@@ -2617,12 +2704,38 @@ shiboken6 = "6.11.1"
 tomli = {version = ">=2.0.1", markers = "python_version < \"3.11\""}
 
 [[package]]
+name = "pyside6"
+version = "6.12.0"
+description = "Python bindings for the Qt cross-platform application and UI framework"
+optional = false
+python-versions = "<3.16,>=3.10"
+groups = ["main"]
+markers = "python_version == \"3.15\""
+files = [
+    {file = "pyside6-6.12.0-cp310-abi3-macosx_14_0_universal2.whl", hash = "sha256:efea4c2f2aa54403c45de825865a902a1960a1cc9d5aaa92d4ebb8f4c4cd0708"},
+    {file = "pyside6-6.12.0-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:d13ed4d0053cc20f3e4e0fdbf12790a9b7f958d7e22c0843411ecfa8c799e2a9"},
+    {file = "pyside6-6.12.0-cp310-abi3-manylinux_2_39_aarch64.whl", hash = "sha256:8920e163f60493e18822d20f1e01c7c4bcf9c1c5cfbc68284788896f692594f8"},
+    {file = "pyside6-6.12.0-cp310-abi3-win_amd64.whl", hash = "sha256:31a8d2893f2f28ab483b1534dde0438f27af6e234593de30425cb4729052d8f8"},
+    {file = "pyside6-6.12.0-cp310-abi3-win_arm64.whl", hash = "sha256:22e2ec6407f32b61955a28f91ab55676e60017210285c28f0c381bfeed389414"},
+]
+
+[package.dependencies]
+PySide6_Addons = "6.12.0"
+PySide6_Essentials = "6.12.0"
+PySide6_Pdf = "6.12.0.140"
+PySide6_WebEngine = "6.12.0.140"
+
+[package.extras]
+full = ["PySide6_Examples (==6.12.0)", "shiboken6_generator (==6.12.0)"]
+
+[[package]]
 name = "pyside6-addons"
 version = "6.11.1"
 description = "Python bindings for the Qt cross-platform application and UI framework (Addons)"
 optional = false
 python-versions = "<3.15,>=3.10"
 groups = ["main"]
+markers = "python_version < \"3.15\""
 files = [
     {file = "pyside6_addons-6.11.1-cp310-abi3-macosx_13_0_universal2.whl", hash = "sha256:54733c77f789bef5f03c6aff4ad3bec8b2eff021f0cfcbc53d5e6c250ded24f9"},
     {file = "pyside6_addons-6.11.1-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:8e6c65fbd73a512d6f72cda8d8277444a85a34dc99dd1dae9c21d35b8671bb1f"},
@@ -2636,12 +2749,32 @@ PySide6_Essentials = "6.11.1"
 shiboken6 = "6.11.1"
 
 [[package]]
+name = "pyside6-addons"
+version = "6.12.0"
+description = "Python bindings for the Qt cross-platform application and UI framework (Addons)"
+optional = false
+python-versions = "<3.16,>=3.10"
+groups = ["main"]
+markers = "python_version == \"3.15\""
+files = [
+    {file = "pyside6_addons-6.12.0-cp310-abi3-macosx_14_0_universal2.whl", hash = "sha256:1d9bcd294ce1c9829194c7d13b01f771a2254b86cb3462cc3399321d2797fdac"},
+    {file = "pyside6_addons-6.12.0-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:4ab38c0017f0453671a9313d3a53ca1c0e378924f54b07e596bcea94a9642391"},
+    {file = "pyside6_addons-6.12.0-cp310-abi3-manylinux_2_39_aarch64.whl", hash = "sha256:48cd0b639c06c9f79685f340ccae4319614b66d6efcdf06c2ce3836790d8c46e"},
+    {file = "pyside6_addons-6.12.0-cp310-abi3-win_amd64.whl", hash = "sha256:98d8d62010da6605344cee83e5c96fb846170a1f2d924523f10f5d92078b02b0"},
+    {file = "pyside6_addons-6.12.0-cp310-abi3-win_arm64.whl", hash = "sha256:3c079cbaad2ad28bc5bfa92fd6bac4ba28d622b825825e3b4220f0682599b2db"},
+]
+
+[package.dependencies]
+PySide6_Essentials = "6.12.0"
+
+[[package]]
 name = "pyside6-essentials"
 version = "6.11.1"
 description = "Python bindings for the Qt cross-platform application and UI framework (Essentials)"
 optional = false
 python-versions = "<3.15,>=3.10"
 groups = ["main"]
+markers = "python_version < \"3.15\""
 files = [
     {file = "pyside6_essentials-6.11.1-cp310-abi3-macosx_13_0_universal2.whl", hash = "sha256:228de53c2bc26b07e5021fbe3614fc44ca08e4dab9999af08c2b389d2c239957"},
     {file = "pyside6_essentials-6.11.1-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:e3ef7027b41e4e55fadb56e3b3257dc8ee92154b639fe67fc4c8e05e9d976c60"},
@@ -2652,6 +2785,63 @@ files = [
 
 [package.dependencies]
 shiboken6 = "6.11.1"
+
+[[package]]
+name = "pyside6-essentials"
+version = "6.12.0"
+description = "Python bindings for the Qt cross-platform application and UI framework (Essentials)"
+optional = false
+python-versions = "<3.16,>=3.10"
+groups = ["main"]
+markers = "python_version == \"3.15\""
+files = [
+    {file = "pyside6_essentials-6.12.0-cp310-abi3-macosx_14_0_universal2.whl", hash = "sha256:0867b709a724db28b161227c7d6ecb5ed10cc09226a53542417ac6dee1308239"},
+    {file = "pyside6_essentials-6.12.0-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:16f4b5e41daf49235ae048458243da9efe5f3d8040f9cc5aa454ce69893d3bd9"},
+    {file = "pyside6_essentials-6.12.0-cp310-abi3-manylinux_2_39_aarch64.whl", hash = "sha256:08c5841063fc1df69b7fa1ee405f539e66576a83fc48004be3e2c5e35ccbfa69"},
+    {file = "pyside6_essentials-6.12.0-cp310-abi3-win_amd64.whl", hash = "sha256:c9a95102aa23c1f86516a30d5a9be37552d324eee7e567eb7508973f1218cb42"},
+    {file = "pyside6_essentials-6.12.0-cp310-abi3-win_arm64.whl", hash = "sha256:c76aa689989bf9bb9b45535e0a81c6733294df720b0eed1308fa30d2606b98cc"},
+]
+
+[package.dependencies]
+shiboken6 = "6.12.0"
+
+[[package]]
+name = "pyside6-pdf"
+version = "6.12.0.140"
+description = "Python bindings for the Qt cross-platform application and UI framework (Pdf)"
+optional = false
+python-versions = "<3.16,>=3.10"
+groups = ["main"]
+markers = "python_version == \"3.15\""
+files = [
+    {file = "pyside6_pdf-6.12.0.140-cp310-abi3-macosx_14_0_universal2.whl", hash = "sha256:74287989dd24a82ac1604e27a2d4530a0ab71ff03cdf878c16fdbcf5144373fb"},
+    {file = "pyside6_pdf-6.12.0.140-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:0c94370b6b9d65fbfe54f9d6d25df0677db0cdcfd0a842a63958a3603a42007c"},
+    {file = "pyside6_pdf-6.12.0.140-cp310-abi3-manylinux_2_39_aarch64.whl", hash = "sha256:2b63ee1f8ce3d3b2b648be2ebda483dd0fbca8d44c92a6c6f924033ac7fbde8c"},
+    {file = "pyside6_pdf-6.12.0.140-cp310-abi3-win_amd64.whl", hash = "sha256:4971ba1a0ca15e7c29cfd808e9600aeb46b2305dad01456eb09fa3197166268e"},
+    {file = "pyside6_pdf-6.12.0.140-cp310-abi3-win_arm64.whl", hash = "sha256:ce6e4d858df1eb4e2adcbd8ba212f3611ce60f9978881fe10d417f36013a6ff9"},
+]
+
+[package.dependencies]
+PySide6_Essentials = "6.12.0"
+
+[[package]]
+name = "pyside6-webengine"
+version = "6.12.0.140"
+description = "Python bindings for the Qt cross-platform application and UI framework (WebEngine)"
+optional = false
+python-versions = "<3.16,>=3.10"
+groups = ["main"]
+markers = "python_version == \"3.15\""
+files = [
+    {file = "pyside6_webengine-6.12.0.140-cp310-abi3-macosx_14_0_universal2.whl", hash = "sha256:9a1de2da360d1817c08e9400a2a2fc5234beb3022a22123e15355169e183074e"},
+    {file = "pyside6_webengine-6.12.0.140-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:c041c9921d7c91c9e51a2c027f434d05c3c59baa2c8f17b71dc8194e77791f06"},
+    {file = "pyside6_webengine-6.12.0.140-cp310-abi3-manylinux_2_39_aarch64.whl", hash = "sha256:66a842ccb7f06fa7e357f6d4d63bc2739e3cbc1f93583f314e38c43024fe5f74"},
+    {file = "pyside6_webengine-6.12.0.140-cp310-abi3-win_amd64.whl", hash = "sha256:f9b61b1d457a591ee590a6b80515f25a3e61e2576a2a0a70566380f9d9de4ab0"},
+    {file = "pyside6_webengine-6.12.0.140-cp310-abi3-win_arm64.whl", hash = "sha256:44d1fac2a057a71b8f947fc5177a95fab8a0ea4e2fda068f223a00fd0193a8c7"},
+]
+
+[package.dependencies]
+PySide6_Addons = "6.12.0"
 
 [[package]]
 name = "pytest"
@@ -3040,12 +3230,29 @@ description = "Python/C++ bindings helper module"
 optional = false
 python-versions = "<3.15,>=3.10"
 groups = ["main"]
+markers = "python_version < \"3.15\""
 files = [
     {file = "shiboken6-6.11.1-cp310-abi3-macosx_13_0_universal2.whl", hash = "sha256:1a16867f103ef1c662a5f09dfed03273a9f81688b174555162c58e83650a3f02"},
     {file = "shiboken6-6.11.1-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:9a8bccfafc8805254cabcfa1edfaf55cd52889f4998c91ad0d9a4433fb1bcdbe"},
     {file = "shiboken6-6.11.1-cp310-abi3-manylinux_2_39_aarch64.whl", hash = "sha256:1bd2f4314414df2d122d9f646e03b731bc6d6b5f77a5f53f99a4fe4e97d84e6f"},
     {file = "shiboken6-6.11.1-cp310-abi3-win_amd64.whl", hash = "sha256:c2c6863aa80ec18c0f82cea3417837b279cdc60024ac17123461dc9042577df7"},
     {file = "shiboken6-6.11.1-cp310-abi3-win_arm64.whl", hash = "sha256:7c8d9af17db4495d4fa5b1c393f218311c4855546b9dfa6a0bd21bcd66b55e9d"},
+]
+
+[[package]]
+name = "shiboken6"
+version = "6.12.0"
+description = "Python/C++ bindings helper module"
+optional = false
+python-versions = "<3.16,>=3.10"
+groups = ["main"]
+markers = "python_version == \"3.15\""
+files = [
+    {file = "shiboken6-6.12.0-cp310-abi3-macosx_14_0_universal2.whl", hash = "sha256:47105e05baf57d35453e07d240bbe59cb4b8d9565377ea5134ff9fb37d4f5c02"},
+    {file = "shiboken6-6.12.0-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:3bde565bb0890044b5c7f63808adddede5abc241e9395a2bfed61919884d6240"},
+    {file = "shiboken6-6.12.0-cp310-abi3-manylinux_2_39_aarch64.whl", hash = "sha256:ff72a72b3277b418902d562b987b33a6f6818bed9fe40a49d634d09bc67f620e"},
+    {file = "shiboken6-6.12.0-cp310-abi3-win_amd64.whl", hash = "sha256:a1906cb8116869178c64b6bab52623bbc8b4ceed7b30bfc3c9aa0f6e67f6438e"},
+    {file = "shiboken6-6.12.0-cp310-abi3-win_arm64.whl", hash = "sha256:da382e68f0815b31b6dc2bce11a465b148c4f42c37b91546a361de1576567d10"},
 ]
 
 [[package]]
@@ -3250,12 +3457,11 @@ version = "4.15.0"
 description = "Backported and Experimental Type Hints for Python 3.9+"
 optional = false
 python-versions = ">=3.9"
-groups = ["bluepaper", "dev", "lint", "test"]
+groups = ["bluepaper", "lint", "test"]
 files = [
     {file = "typing_extensions-4.15.0-py3-none-any.whl", hash = "sha256:f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548"},
     {file = "typing_extensions-4.15.0.tar.gz", hash = "sha256:0cea48d173cc12fa28ecabc3b837ea3cf6f38c6d1136f85cbaaf598984861466"},
 ]
-markers = {dev = "python_version == \"3.10\""}
 
 [[package]]
 name = "typing-inspection"
@@ -3775,5 +3981,5 @@ propcache = ">=0.2.1"
 
 [metadata]
 lock-version = "2.1"
-python-versions = ">=3.10,<3.15"
-content-hash = "4c5fd42c1ba2f485a493e1e2ea1d10a2686293d081b71f07ffd0a0d8f8264012"
+python-versions = ">=3.10,<3.16"
+content-hash = "46d07016e1eb2a8e7bbfb15ba53697db91a64426967a2d3cfb9fd885eaf3bfad"
