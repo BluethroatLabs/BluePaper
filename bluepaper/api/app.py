@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import re
+import sys
 import threading
 import time
 from collections.abc import Awaitable, Callable
@@ -17,6 +18,11 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.responses import Response as StarletteResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
+if sys.version_info >= (3, 11):
+    from builtins import BaseExceptionGroup
+else:
+    from exceptiongroup import BaseExceptionGroup
 
 from bluepaper.api.routes import router
 from bluepaper.api.site import PAGES_DIR, mount_site, render_layout
@@ -82,6 +88,20 @@ class BodyLimit:
             if started:
                 raise
             await _too_large(scope, receive, send)
+        except BaseExceptionGroup as group:
+            # Starlette reads the request inside an AnyIO task group, so the
+            # abort arrives wrapped in an exception group instead.
+            if started or not _contains_body_too_large(group):
+                raise
+            await _too_large(scope, receive, send)
+
+
+def _contains_body_too_large(exc: BaseException) -> bool:
+    if isinstance(exc, _BodyTooLarge):
+        return True
+    return any(
+        _contains_body_too_large(child) for child in getattr(exc, "exceptions", ())
+    )
 
 
 def _content_length(scope: Scope) -> int | None:
