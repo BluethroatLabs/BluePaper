@@ -20,7 +20,7 @@ runs:
   using: composite
   steps:
     - name: Scan application
-      uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
+      uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
       id: scan
       with:
         path: ${{ inputs.path }}
@@ -30,7 +30,7 @@ runs:
 
     - name: Upload application scan report
       if: ${{ inputs.upload-sarif && !cancelled() }}
-      uses: github/codeql-action/upload-sarif@68bde559dea0fdcac2102bfdf6230c5f70eb485e # v4
+      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
       with:
         sarif_file: ${{ steps.scan.outputs.sarif }}
         category: ${{ inputs.sarif-category }}
